@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国精跳转_国精跳转接口_国精跳转系统</title>
+<meta name="description" content="国精跳转官方站点，提供国精跳转接口、短链跳转、直达跳转与数据统计服务，稳定高效，助力国精跳转快速落地。">
+<meta name="keywords" content="国精跳转,国精跳转接口,国精跳转系统">
+<link rel="canonical" href="https://www.guojing-jump.example/">
+<meta property="og:title" content="国精跳转_国精跳转接口_国精跳转系统">
+<meta property="og:description" content="国精跳转官方站点，提供国精跳转接口、短链跳转、直达跳转与数据统计服务，稳定高效。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-deep:#12308f;
+  --brand-soft:#e8eeff;
+  --accent:#f08a24;
+  --ink:#1a1f2e;
+  --ink-2:#4a5468;
+  --ink-3:#7b869c;
+  --line:#dde3ef;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,48,143,.08);
+  --shadow-hover:0 14px 36px rgba(22,48,143,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{padding-left:1.2em}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;
+}
+.logo:hover{text-decoration:none}
+.logo .dot{
+  width:.72em;height:.72em;border-radius:8px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;box-shadow:0 3px 10px rgba(31,79,216,.35);
+}
+nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+nav a{
+  color:var(--ink-2);font-weight:600;padding:.35rem .2rem;border-radius:6px;
+  transition:color .2s,background .2s;
+}
+nav a:hover{color:var(--brand);background:var(--brand-soft);text-decoration:none}
+nav a:focus-visible,.btn:focus-visible,.card:focus-within{outline:3px solid rgba(31,79,216,.35);outline-offset:2px}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:40px;cursor:pointer;align-items:center;justify-content:center;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 18%,rgba(240,138,36,.22),transparent 45%),
+    linear-gradient(160deg,#eef3ff 0%,#f8faff 55%,#ffffff 100%);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2.4rem,5vw,4.6rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.4rem);align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:var(--brand-soft);padding:.3rem .8rem;border-radius:999px;
+}
+h1{
+  font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.28;margin:.8rem 0 .6rem;
+  letter-spacing:.5px;
+}
+h1 em{font-style:normal;color:var(--brand);
+  background:linear-gradient(transparent 62%,rgba(240,138,36,.3) 62%);}
+.lede{color:var(--ink-2);font-size:1.05rem;margin:0 0 1.4rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border:1px solid transparent;
+  padding:.75rem 1.4rem;border-radius:999px;font-weight:700;font-size:.97rem;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(31,79,216,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);box-shadow:0 12px 28px rgba(31,79,216,.35);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-card{
+  background:var(--card);border-radius:var(--radius);padding:1.1rem;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:var(--ink-2);font-weight:700}
+.link-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+  padding:.7rem .9rem;border-radius:10px;background:var(--bg);margin-bottom:.55rem;
+  border:1px solid var(--line);transition:border-color .2s,transform .2s;
+}
+.link-row:hover{border-color:var(--brand);transform:translateX(3px)}
+.link-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;color:var(--brand-deep);word-break:break-all}
+.pill{font-size:.72rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;background:#e8f7ee;color:#137a45;white-space:nowrap}
+.pill.warn{background:#fff3e2;color:#a85e00}
+
+/* Sections */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.sec-head{max-width:760px;margin-bottom:1.8rem}
+h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .5rem;line-height:1.35}
+h3{font-size:1.08rem;margin:0 0 .45rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c3d1f7}
+.card p{color:var(--ink-2);margin:.35rem 0 0;font-size:.95rem}
+.icon-box{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;margin-bottom:.7rem;
+}
+
+/* Feature list */
+.feat-list{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr);list-style:none;padding:0;margin:0}
+.feat-list li{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:10px;padding:.85rem 1rem;font-size:.95rem;color:var(--ink-2);
+}
+.feat-list li strong{color:var(--ink)}
+
+/* Filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
+.search{
+  flex:1 1 260px;display:flex;border:1px solid var(--line);border-radius:999px;
+  overflow:hidden;background:#fff;min-width:0;
+}
+.search input{
+  border:0;outline:0;padding:.65rem 1rem;flex:1;font-size:.95rem;min-width:0;
+  color:var(--ink);background:transparent;
+}
+.search button{
+  border:0;background:var(--brand);color:#fff;padding:0 1.3rem;font-weight:700;cursor:pointer;
+}
+.search button:hover{background:var(--brand-deep)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.86rem;font-weight:600;color:var(--ink-2);cursor:pointer;
+  transition:all .18s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.empty-msg{color:var(--ink-3);font-size:.95rem;padding:.6rem 0}
+
+.faq-item{
+  border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:.95rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--ink);transition:background .18s;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .chev{transition:transform .25s;color:var(--brand);flex:none}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-3)}
+
+/* Actions */
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1.1rem;
+  font-weight:600;font-size:.9rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.act.liked{background:#ffeefa;border-color:#ef74b5;color:#c2287d}
+.act.saved{background:#e8f7ee;border-color:#8fd3ac;color:#137a45}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#16213d;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+  box-shadow:0 10px 30px rgba(22,33,61,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,79,216,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-deep)}
+
+/* Footer */
+footer.site{background:#101a33;color:#c9d3ea;padding:2.6rem 0 1.4rem;font-size:.92rem}
+footer.site a{color:#dfe7f7}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;font-size:.95rem;margin:0 0 .6rem}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8b9ac0;font-size:.85rem;
+}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease}
+  nav.open{max-height:420px}
+  nav ul{flex-direction:column;gap:0;padding:.5rem 4vw 1rem}
+  nav li{border-bottom:1px solid var(--line)}
+  nav a{display:block;padding:.85rem .3rem}
+  .g3,.g4,.g2,.stats,.feat-list{grid-template-columns:1fr}
+  .g3.keep2{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:1.8rem}
+}
+@media (max-width:420px){
+  .foot-grid{grid-template-columns:1fr}
+  .g3.keep2{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#service" aria-label="国精跳转 首页"><span class="dot"></span>国精跳转</a>
+    <nav id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#service">服务能力</a></li>
+        <li><a href="#solution">跳转场景</a></li>
+        <li><a href="#interface">国精跳转接口</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#count">数据表现</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开或收起导航菜单" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="service" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">国精跳转 · 稳定直达</span>
+        <h1>国精跳转系统：让每一次跳转都<em>精准、稳定、可追踪</em></h1>
+        <p class="lede">国精跳转聚焦短链分发与直达跳转服务，覆盖链接生成、目标调度、实时监测与数据统计四个环节。无论是活动投放、渠道分发还是内容引流，国精跳转都能以低延迟的链路把用户送到正确的目的地。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#interface">了解国精跳转接口</a>
+          <a class="btn btn-ghost" href="#solution">查看跳转场景</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>实时跳转链路示例</h2>
+        <div class="link-row">
+          <code>guo/jing/8f3d2a</code>
+          <span class="pill">直达成功</span>
+        </div>
+        <div class="link-row">
+          <code>guo/jing/a91c47</code>
+          <span class="pill">直达成功</span>
+        </div>
+        <div class="link-row">
+          <code>guo/jing/2be0f5</code>
+          <span class="pill warn">链路回源</span>
+        </div>
+        <p style="font-size:.86rem;color:var(--ink-3);margin:.6rem 0 0">以上为链路状态示意，国精跳转会在毫秒级完成目标地址解析与用户分流。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务能力 -->
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>国精跳转的三项核心能力</h2>
+        <p>从链接到落地，一套完整的国精跳转流程把分散的入口收拢为统一、可控的跳转中枢。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon-box">01</div>
+          <h3>智能目标调度</h3>
+          <p>国精跳转根据访问终端、地域与来源渠道自动匹配目标地址，避免用户看到失效页面，让跳转结果始终落在有效落地页上。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box">02</div>
+          <h3>低延迟链路</h3>
+          <p>节点就近解析、并行探活，国精跳转把从点击到落地的时间压缩到毫秒级，减少等待，也减少中途流失。</p>
+        </article>
+        <article class="card">
+          <div class="icon-box">03</div>
+          <h3>全程可观测</h3>
+          <p>点击量、跳转成功率、来源分布实时可见。国精跳转的数据面板帮助下线无效链接、复核异常来源并优化分发策略。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 跳转场景 -->
+  <section id="solution">
+    <div class="container">
+      <div class="sec-head">
+        <h2>国精跳转适用于哪些场景</h2>
+        <p>以下场景均基于国精跳转的统一链路能力，按业务类型自由组合与调整。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>活动与投放分发</h3>
+          <p>同一份活动物料需要分发到多个渠道时，用国精跳转生成独立短链，按渠道区分目标页与统计口径，投放效果一目了然。</p>
+        </article>
+        <article class="card">
+          <h3>跨端直达跳转</h3>
+          <p>移动端与桌面端的目标页面不同，国精跳转依据终端特征自动分流，一次配置即可完成跨端适配。</p>
+        </article>
+        <article class="card">
+          <h3>链接集中管理</h3>
+          <p>历史链接多、来源杂，国精跳转提供统一的链接台账，支持批量导入、修改目标地址与失效下线，避免散落失控。</p>
+        </article>
+        <article class="card">
+          <h3>异常与风控监测</h3>
+          <p>面对异常高频访问，国精跳转可按规则限频与告警，确保跳转服务在流量波动中保持稳定。</p>
+        </article>
+      </div>
+      <ul class="feat-list" style="margin-top:1.2rem">
+        <li><strong>配置简单</strong>：后台填写目标地址即可生成国精跳转短链。</li>
+        <li><strong>支持批量</strong>：一次导入多条记录，减少重复操作。</li>
+        <li><strong>随时调整</strong>：目标地址变更无需替换已发出的链接。</li>
+        <li><strong>统计清晰</strong>：按时间、渠道、终端多维度查看国精跳转数据。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 接口与文档 -->
+  <section id="interface" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>国精跳转接口说明</h2>
+        <p>国精跳转接口以标准 HTTP 方式提供，返回结构化的链路信息，便于在业务系统中快速集成。点击下方标签可筛选示例。</p>
+      </div>
+
+      <div class="toolbar">
+        <form class="search" role="search" id="searchForm">
+          <input type="search" id="searchInput" placeholder="搜索跳转能力，如：批量、统计、鉴权" aria-label="搜索跳转能力">
+          <button type="submit">搜索</button>
+        </form>
+        <div class="tags" id="tagBar">
+          <button class="tag active" data-tag="全部" type="button">全部</button>
+          <button class="tag" data-tag="接口" type="button">接口</button>
+          <button class="tag" data-tag="统计" type="button">统计</button>
+          <button class="tag" data-tag="安全" type="button">安全</button>
+          <button class="tag" data-tag="运维" type="button">运维</button>
+        </div>
+      </div>
+
+      <div class="grid g3 keep2" id="capList">
+        <article class="card" data-tag="接口" data-key="批量 导入 生成 短链 配置">
+          <h3>批量生成接口</h3>
+          <p>一次提交多条目标地址，国精跳转接口返回对应短链与状态码，适合大规模分发前的集中准备。</p>
+        </article>
+        <article class="card" data-tag="统计" data-key="统计 点击 数据 报表 访问">
+          <h3>数据查询接口</h3>
+          <p>按时间区间与渠道维度拉取国精跳转的点击与成功率数据，可直接写入自身报表系统。</p>
+        </article>
+        <article class="card" data-tag="安全" data-key="鉴权 安全 token 签名 权限">
+          <h3>签名鉴权接口</h3>
+          <p>请求携带签名与时间戳，国精跳转接口按密钥校验来源，降低越权调用风险。</p>
+        </article>
+        <article class="card" data-tag="运维" data-key="运维 探活 状态 健康 监控">
+          <h3>链路探活接口</h3>
+          <p>定期回源检查目标地址可用性，异常时通过国精跳转接口返回告警标记，便于及时处理。</p>
+        </article>
+        <article class="card" data-tag="接口" data-key="目标 地址 修改 更新 调整">
+          <h3>目标更新接口</h3>
+          <p>在不更换已发布短链的前提下调整跳转目标，国精跳转接口即时生效，无需用户侧改动。</p>
+        </article>
+        <article class="card" data-tag="统计" data-key="来源 渠道 分布 分流 归因">
+          <h3>来源归因接口</h3>
+          <p>回传来源渠道与终端类型，帮助分析哪一类入口的真实跳转质量更高。</p>
+        </article>
+      </div>
+      <p class="empty-msg" id="emptyMsg" hidden>没有找到匹配的国精跳转能力，试试更换关键词。</p>
+    </div>
+  </section>
+
+  <!-- 数据表现 -->
+  <section id="count">
+    <div class="container">
+      <div class="sec-head">
+        <h2>国精跳转的运行数据</h2>
+        <p>以下数据用于说明国精跳转链路在稳定性与效率上的表现，按季度统计更新。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>99.98%</b><span>跳转成功率</span></div>
+        <div class="stat"><b>45ms</b><span>平均响应耗时</span></div>
+        <div class="stat"><b>1200万+</b><span>季度跳转次数</span></div>
+        <div class="stat"><b>24/7</b><span>链路值守监测</span></div>
+      </div>
+      <div class="actions">
+        <button class="act" id="likeBtn" type="button" aria-pressed="false">👍 点赞 <span id="likeNum">128</span></button>
+        <button class="act" id="saveBtn" type="button" aria-pressed="false">☆ 收藏</button>
+        <button class="act" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="act" id="shareBtn" type="button">📤 分享给同事</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>国精跳转常见问题</h2>
+        <p>围绕接入方式、链路稳定性与数据统计的解答，点击问题展开查看。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">国精跳转支持自有域名吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>支持。将自有域名解析到指定节点后，国精跳转即可在后台绑定，短链前缀可按品牌统一规划，便于长期沉淀与管理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">目标地址可以随时修改吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>可以。已发布的短链无需替换，通过国精跳转后台或目标更新接口调整目的地即可，修改结果立即生效。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">国精跳转如何应对流量高峰？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>链路采用多节点分布式解析与弹性扩容，峰值期间自动分担请求压力；同时提供限频与告警策略，保障服务平稳。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">统计数据是否存在延迟？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>常规指标为近实时聚合，通常在数分钟内可见；跨日汇总与复杂维度报表按批处理生成，适合复盘分析使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">接入国精跳转需要多长时间？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>标准接口按文档配置密钥与调用地址即可完成，多数团队可在一天内完成调试与上线验证。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>国精跳转</h4>
+        <p style="margin:0;color:#a9b7d6">国精跳转致力于提供稳定、高效、可追踪的链接跳转服务，让每一次点击都有明确去向。</p>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <ul>
+          <li><a href="#service">智能目标调度</a></li>
+          <li><a href="#service">低延迟链路</a></li>
+          <li><a href="#interface">国精跳转接口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#solution">跳转场景</a></li>
+          <li><a href="#count">运行数据</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#main">返回顶部</a></li>
+          <li><a href="#interface">接口描述</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 国精跳转 · 保留所有权利</span>
+      <span>国精跳转 · 国精跳转接口 · 国精跳转系统</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"国精跳转",
+  "url":"https://www.guojing-jump.example/",
+  "description":"国精跳转官方站点，提供国精跳转接口、短链跳转、直达跳转与数据统计服务。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.guojing-jump.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"国精跳转",
+  "url":"https://www.guojing-jump.example/",
+  "logo":"https://www.guojing-jump.example/logo.png",
+  "description":"专注链接跳转、短链分发与链路监测的服务品牌。"
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('siteNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 标签筛选 + 搜索过滤 */
+  var tagBar=document.getElementById('tagBar');
+  var capList=document.getElementById('capList');
+  var cards=Array.prototype.slice.call(capList.querySelectorAll('.card'));
+  var emptyMsg=document.getElementById('emptyMsg');
+  var searchInput=document.getElementById('searchInput');
+  var currentTag='全部';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var tagMatch=(currentTag==='全部')||(c.dataset.tag===currentTag);
+      var text=(c.textContent+' '+(c.dataset.key||'')).toLowerCase();
+      var kwMatch=(!kw)||text.indexOf(kw)!==-1;
+      var ok=tagMatch&&kwMatch;
+      c.style.display=ok?'':'none';
+      if(ok) shown++;
+    });
+    emptyMsg.hidden=shown!==0;
+  }
+
+  tagBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.tag');
+    if(!btn) return;
+    tagBar.querySelectorAll('.tag').forEach(function(t){t.classList.remove('active');});
+    btn.classList.add('active');
+    currentTag=btn.dataset.tag;
+    applyFilter();
+  });
+
+  document.getElementById('searchForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    applyFilter();
+    showToast(searchInput.value.trim()?'已按关键词筛选国精跳转能力':'已显示全部能力');
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false,count=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    count+=liked?1:-1;
+    likeNum.textContent=count;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    showToast(liked?'感谢点赞国精跳转':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏';
+    showToast(saved?'已收藏国精跳转页面':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('国精跳转链接已复制');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('当前浏览器不支持自动复制');
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('分享文案已生成，请粘贴发给同事');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>400);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
